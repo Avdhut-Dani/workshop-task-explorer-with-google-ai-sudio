@@ -1,0 +1,76 @@
+{
+  "entities": {
+    "projects": {
+      "title": "Project",
+      "description": "A shared list of tasks",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Project Name" },
+        "description": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "memberIds": { "type": "array", "items": { "type": "string" } },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "ownerId", "memberIds", "createdAt"]
+    },
+    "tasks": {
+      "title": "Task",
+      "description": "A specific work item",
+      "type": "object",
+      "properties": {
+        "projectId": { "type": "string" },
+        "title": { "type": "string" },
+        "completed": { "type": "boolean" },
+        "priority": { "type": "string" },
+        "assignedTo": { "type": "string" },
+        "creatorId": { "type": "string" },
+        "subtasks": { "type": "array" },
+        "timeSpent": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["projectId", "title", "completed", "priority", "creatorId", "createdAt"]
+    },
+    "comments": {
+      "title": "Comment",
+      "description": "A discussion point on a task",
+      "type": "object",
+      "properties": {
+        "taskId": { "type": "string" },
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "text": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["taskId", "userId", "userName", "text", "createdAt"]
+    },
+    "profiles": {
+      "title": "Profile",
+      "description": "User metadata",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "avatarUrl": { "type": "string" }
+      },
+      "required": ["email", "displayName"]
+    }
+  },
+  "firestore": {
+    "/projects/{projectId}": {
+      "schema": "projects",
+      "description": "Shared projects"
+    },
+    "/projects/{projectId}/tasks/{taskId}": {
+      "schema": "tasks",
+      "description": "Tasks within a project"
+    },
+    "/projects/{projectId}/tasks/{taskId}/comments/{commentId}": {
+      "schema": "comments",
+      "description": "Comments on tasks"
+    },
+    "/profiles/{uid}": {
+      "schema": "profiles",
+      "description": "Public user profiles"
+    }
+  }
+}
